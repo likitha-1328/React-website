@@ -1,0 +1,385 @@
+
+
+/* =========================
+   GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc, #f5f3ff);
+  min-height: 100vh;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  background: linear-gradient(-45deg, #4f46e5, #7c3aed, #2563eb, #9333ea);
+  background-size: 400% 400%;
+  animation: gradientMove 10s ease infinite;
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+  font-size: 2.8rem;
+  margin-bottom: 10px;
+}
+
+.header p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: white;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.navbar ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.navbar li {
+  margin: 15px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  padding: 10px 15px;
+  border-radius: 8px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #4f46e5;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background: #4f46e5;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   CART SUMMARY
+========================= */
+.cart-summary {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.cart-summary h2 {
+  background: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  font-size: 1rem;
+}
+
+/* =========================
+   CATEGORY TITLE
+========================= */
+h2 {
+  text-align: center;
+  margin: 20px;
+  color: #222;
+}
+
+/* =========================
+   CAPTION
+========================= */
+.caption {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  color: #555;
+  line-height: 1.8;
+  padding: 0 15px;
+  font-style: italic;
+}
+
+/* =========================
+   BOOK GRID
+========================= */
+.app {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 35px;
+}
+
+/* =========================
+   BOOK CARD
+========================= */
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card::before {
+  content: "📚";
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  font-size: 22px;
+}
+
+.card img {
+  width: 190px;
+  height: 270px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.05);
+}
+
+.card h3 {
+  margin-top: 15px;
+  color: #222;
+}
+
+.card p {
+  color: #666;
+  margin: 8px 0;
+}
+
+.card h4 {
+  color: #4f46e5;
+  margin-top: 10px;
+  font-size: 1.2rem;
+}
+
+/* =========================
+   READ BUTTON
+========================= */
+.card a {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: white;
+  background: linear-gradient(135deg, #10b981, #059669);
+  transition: 0.3s;
+}
+
+.card a:hover {
+  transform: scale(1.05);
+}
+
+/* =========================
+   CART CONTROLS
+========================= */
+.cart-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.cart-controls button {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cart-controls button:hover {
+  background: #3730a3;
+  transform: scale(1.1);
+}
+
+.cart-controls span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.add-cart-btn {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-cart-btn:hover {
+  transform: scale(1.03);
+}
+
+.wishlist-btn {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #ececec;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.03);
+}
+
+.wishlist-btn.active {
+  background: #ff4d6d;
+  color: white;
+}
+
+/* =========================
+   FEEDBACK FORM
+========================= */
+.feedback-container {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.feedback-container h2 {
+  color: #4f46e5;
+  margin-bottom: 25px;
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+  padding: 14px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #f8fafc;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.feedback-form input:focus,
+.feedback-form select:focus,
+.feedback-form textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.25);
+}
+
+.feedback-form button {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feedback-form button:hover {
+  transform: translateY(-3px);
+}
+
+.success-msg {
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .app {
+    padding: 20px;
+  }
+
+  .card img {
+    width: 160px;
+    height: 230px;
+  }
+
+  .cart-summary {
+    flex-direction: column;
+    align-items: center;
+  }
+}
